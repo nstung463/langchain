@@ -4,11 +4,15 @@
 
         `ChatOpenAI` targets
         [official OpenAI API specifications](https://github.com/openai/openai-openapi)
-        only. Non-standard response fields added by third-party providers (e.g.,
-        `reasoning_content`, `reasoning_details`) are **not** extracted or
-        preserved. If you are pointing `base_url` at a provider such as
-        OpenRouter, vLLM, or DeepSeek, use the corresponding provider-specific
-        LangChain package instead (e.g., `ChatDeepSeek`, `ChatOpenRouter`).
+        only. Most non-standard response fields added by third-party providers (e.g.,
+        `reasoning_details`) are **not** extracted or preserved. If you are pointing
+        `base_url` at a provider such as OpenRouter, vLLM, or DeepSeek, consider using
+        the corresponding provider-specific LangChain package instead (e.g.,
+        `ChatDeepSeek`, `ChatOpenRouter`).
+
+        Exception: `reasoning_content` (used by DeepSeek thinking mode and similar
+        providers) **is** round-tripped via ``AIMessage.additional_kwargs`` to allow
+        multi-turn conversations without a 400 error.
 """
 
 from __future__ import annotations
@@ -590,9 +594,11 @@ class BaseChatOpenAI(BaseChatModel):
 
     This base class targets
     [official OpenAI API specifications](https://github.com/openai/openai-openapi)
-    only. Non-standard response fields added by third-party providers (e.g.,
-    `reasoning_content`) are not extracted. Use a provider-specific subclass for
-    full provider support.
+    only. Most non-standard response fields added by third-party providers are not
+    extracted. Use a provider-specific subclass for full provider support.
+
+    Exception: ``reasoning_content`` (DeepSeek thinking mode and similar providers)
+    is round-tripped via ``AIMessage.additional_kwargs`` to enable multi-turn use.
     """
 
     client: Any = Field(default=None, exclude=True)
@@ -2534,11 +2540,15 @@ class ChatOpenAI(BaseChatOpenAI):  # type: ignore[override]
 
         `ChatOpenAI` targets
         [official OpenAI API specifications](https://github.com/openai/openai-openapi)
-        only. Non-standard response fields added by third-party providers (e.g.,
-        `reasoning_content`, `reasoning_details`) are **not** extracted or
-        preserved. If you are pointing `base_url` at a provider such as
-        OpenRouter, vLLM, or DeepSeek, use the corresponding provider-specific
-        LangChain package instead (e.g., `ChatDeepSeek`, `ChatOpenRouter`).
+        only. Most non-standard response fields added by third-party providers (e.g.,
+        `reasoning_details`) are **not** extracted or preserved. If you are pointing
+        `base_url` at a provider such as OpenRouter, vLLM, or DeepSeek, consider using
+        the corresponding provider-specific LangChain package instead (e.g.,
+        `ChatDeepSeek`, `ChatOpenRouter`).
+
+        Exception: `reasoning_content` (used by DeepSeek thinking mode and similar
+        providers) **is** round-tripped via ``AIMessage.additional_kwargs`` to allow
+        multi-turn conversations without a 400 error.
 
     ???+ info "Setup"
 
